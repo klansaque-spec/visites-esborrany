@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b2140">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Visites">
+<title>Visites</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Bricolage';src:url('fonts/bricolage-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{
+  --wool:#2b2140; --wool-2:#3a2d55; --wool-ink:#f4eff8;
+  --ground:#efeaf3; --card:#fff; --ink:#2b2140; --muted:#675b78; --line:#e3dcea;
+  --mustard:#e3a52b; --mustard-soft:#fbedd0; --mustard-ink:#6b4a0c;
+  --teal:#1f7a74; --teal-soft:#d5ecea; --teal-ink:#0f4f4a;
+  --plum:#8d5aa8; --plum-soft:#ecdff3; --plum-ink:#55296a;
+  --cherry:#c8324b; --cherry-soft:#f9dfe3; --cherry-ink:#8a1d30;
+  --r:22px; --rs:14px;
+  --lift:0 1px 2px rgba(0,0,0,.05),0 6px 18px -8px rgba(0,0,0,.18);
+  --font:'Bricolage',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variation-settings:'opsz' 16}
+body{padding-bottom:env(safe-area-inset-bottom)}
+::selection{background:var(--mustard);color:var(--wool)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:10px}
+.shell :focus-visible,.hello :focus-visible{outline-color:#fff}
+html{scrollbar-color:var(--plum) var(--ground)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic.lg{width:26px;height:26px}
+.cap::first-letter{text-transform:uppercase}
+.cap{display:inline-block}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1.1;font-variation-settings:'opsz' 96;text-wrap:balance}
+p{margin:0}
+.shell{position:relative;background:var(--wool);color:var(--wool-ink);padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 30px 30px}
+.shell-in{max-width:1080px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.shell .bar{margin:-6px -6px 6px 0;justify-content:flex-end}
+.shell .chip{min-height:40px;padding:6px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:none;background:rgba(255,255,255,.1);color:var(--wool-ink);border-radius:99px;padding:8px 14px;font-size:.85rem;font-weight:600;min-height:40px}
+.chip:hover{background:rgba(255,255,255,.18)}
+.who-row{display:flex;align-items:center;gap:16px}
+.yarn{width:72px;height:72px;flex:none;border-radius:50%;padding:5px;background:conic-gradient(var(--mustard) 0 33.3%,var(--teal) 0 66.6%,var(--plum) 0)}
+.yarn>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--wool-2);border:3px solid var(--wool);color:var(--mustard)}
+.shell h1{font-size:clamp(1.55rem,5.6vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.shell .msg{margin-top:6px;color:#d9cfe4;white-space:pre-wrap;max-width:60ch}
+.together{margin-top:16px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:var(--rs);padding:12px 14px;font-size:.95rem;color:#e6ddef}
+.together b{color:var(--mustard);font-weight:800}
+.knots{display:flex;flex:none}
+.knots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--wool);margin-left:-5px}
+.knots i:first-child{margin-left:0}
+.page{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.cols{display:grid;gap:18px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.page{padding:26px 24px 60px}}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:1.15rem;font-weight:800;margin:6px 4px 10px}
+.panel{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--lift)}
+.panel+.panel{margin-top:14px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calhead b{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.nav{width:46px;height:46px;border:none;border-radius:14px;background:var(--ground);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.nav:hover{background:var(--line)}
+.nav:disabled{opacity:.3;cursor:default}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center;text-transform:capitalize;padding-bottom:2px}
+.cd{position:relative;aspect-ratio:1;border:none;border-radius:12px;background:var(--ground);color:var(--ink);font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+.cd:hover{transform:translateY(-1px)}
+.cd.r1{box-shadow:inset 0 0 0 4px var(--mustard)}
+.cd.r2{box-shadow:inset 0 0 0 4px var(--mustard),inset 0 0 0 8px var(--teal)}
+.cd.r3{box-shadow:inset 0 0 0 4px var(--mustard),inset 0 0 0 8px var(--teal),inset 0 0 0 12px var(--plum)}
+.cd.full{background:var(--wool);color:var(--wool-ink);box-shadow:inset 0 0 0 4px var(--plum)}
+.cd.closed{background:repeating-linear-gradient(-45deg,#e6e0ec 0 5px,var(--ground) 5px 10px);color:#8a7d99;text-decoration:line-through}
+.cd.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:#9a8daa;font-weight:500;cursor:default}
+.cd.out:hover{transform:none}
+.cd.tod{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cd.sel{outline:3px solid var(--wool);outline-offset:2px;transform:translateY(-2px)}
+.cd svg.stitch{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;overflow:visible}
+.cd svg.stitch rect{fill:none;stroke:var(--cherry);stroke-width:5;stroke-dasharray:8 5;stroke-linecap:round}
+.cd svg.stitch.new rect{animation:stitch 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes stitch{from{stroke-dashoffset:260;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.lgd{width:16px;height:16px;border-radius:5px;background:var(--ground);flex:none}
+.lgd.some{box-shadow:inset 0 0 0 3px var(--mustard)}
+.lgd.full{background:var(--wool)}
+.lgd.closed{background:repeating-linear-gradient(-45deg,#d9d1e1 0 3px,var(--ground) 3px 6px)}
+.lgd.most{box-shadow:inset 0 0 0 2px var(--mustard),inset 0 0 0 4px var(--teal),inset 0 0 0 6px var(--plum)}
+.lgd.mine{background:var(--card);border:2px dashed var(--cherry)}
+.lgd.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.day h2{font-size:1.3rem;font-weight:800}
+.nota{display:flex;gap:10px;background:var(--mustard-soft);color:var(--mustard-ink);border-radius:var(--rs);padding:10px 12px;margin-top:12px;font-size:.95rem}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.day .slot:first-of-type{margin-top:8px}
+.t-h{font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;line-height:1}
+.t-h small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);margin-top:3px}
+.names{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font-size:.88rem;font-weight:700;background:var(--mustard-soft);color:var(--mustard-ink)}
+.tag.n1{background:var(--teal-soft);color:var(--teal-ink)}
+.tag.n2{background:var(--plum-soft);color:var(--plum-ink)}
+.tag.mine{background:var(--cherry);color:#fff}
+.tag.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.tag button{border:none;background:none;color:inherit;padding:8px;margin:-8px -8px -8px -4px;display:flex}
+.tag button .ic{width:16px;height:16px}
+.hole{font-size:.85rem;color:var(--teal);font-weight:600}
+.closed-txt{margin-top:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:99px;min-height:46px;padding:10px 20px;font-weight:800;font-size:.98rem;background:var(--wool);color:#fff;transition:transform .12s,background .15s}
+.btn:hover{background:var(--wool-2)}
+.btn:active{transform:scale(.97)}
+.btn.danger,.btn.cherry{background:var(--cherry)}
+.btn.cherry:hover{background:#b02a41}
+.btn.teal{background:var(--teal)}
+.btn.teal:hover{background:#196862}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{background:var(--ground)}
+.btn.block{width:100%}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:.9rem}
+.btn:disabled{background:#b9afc5;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:7px 12px;font-size:.85rem;font-weight:700;white-space:nowrap;background:var(--ground);color:var(--muted)}
+.badge.in{background:var(--cherry-soft);color:var(--cherry-ink)}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:.9rem;min-height:40px}
+.mine-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mine-row:first-child{border-top:none;padding-top:0}
+.mine-dot{width:44px;height:44px;border-radius:12px;flex:none;background:var(--cherry-soft);color:var(--cherry-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.mine-dot small{font-size:.65rem;font-weight:700;text-transform:uppercase}
+.info{display:flex;gap:12px;align-items:flex-start;background:var(--teal-soft);color:var(--teal-ink);border-radius:var(--rs);padding:12px 14px;margin-top:14px;font-size:.92rem}
+.info b{display:block;font-size:1rem}
+.info .btn{margin-top:10px}
+.fine{font-size:.85rem;color:var(--muted);margin-top:12px}
+.install{display:flex;gap:12px;align-items:flex-start}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--line);border-radius:var(--rs);background:#fff;color:var(--ink);font-size:1rem}
+input:focus,select:focus,textarea:focus{border-color:var(--plum);outline:none}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+.row{display:flex;gap:12px}
+.row>*{flex:1;min-width:0}
+.err{color:var(--cherry-ink);font-size:.9rem;margin-top:8px;font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.hours label{font-weight:600;margin:0;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.88rem}
+.hours select{min-height:36px;padding:4px 6px}
+.hello{min-height:100vh;min-height:100dvh;background:var(--wool);color:var(--wool-ink);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px 30px}
+.hello-in{width:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:18px}
+.hello h1{font-size:clamp(2rem,9vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+.hello .lead{color:#d9cfe4;font-size:1.05rem}
+.hello .panel{color:var(--ink)}
+.blanket-art{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:180px}
+.blanket-art i{aspect-ratio:1;border-radius:10px;background:var(--wool-2)}
+.blanket-art i:nth-child(3n+1){box-shadow:inset 0 0 0 5px var(--mustard)}
+.blanket-art i:nth-child(4n+2){box-shadow:inset 0 0 0 5px var(--teal),inset 0 0 0 10px var(--plum)}
+.blanket-art i:nth-child(5n){background:var(--cherry)}
+.foot{text-align:center;margin-top:22px}
+.hello .linkbtn{color:#cfc3dd}
+.demo{background:var(--mustard);color:var(--wool);text-align:center;font-size:.8rem;font-weight:700;padding:6px 12px}
+.adm h3{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:800}
+.adm .row.wrap{flex-wrap:wrap}
+.adm .row.wrap>*{flex:0 0 auto}
+.photo-pick{display:flex;align-items:center;gap:12px}
+.photo-pick img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+dialog{border:none;padding:22px 20px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:88vh;overflow:auto;color:var(--ink);background:var(--card);border-radius:28px 28px 0 0;margin:auto auto 0;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+dialog[open]{animation:sheet .32s cubic-bezier(.16,1,.3,1)}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px}}
+dialog::backdrop{background:rgba(27,20,42,.55)}
+dialog h3{font-size:1.3rem;font-weight:800}
+dialog .row{align-items:flex-end}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.dlg-actions .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--wool);color:#fff;padding:12px 18px;border-radius:99px;font-size:.95rem;font-weight:700;z-index:50;max-width:92vw;box-shadow:0 8px 24px -6px rgba(0,0,0,.3)}
+.spin{padding:80px 0;text-align:center;color:var(--muted)}
+.sugg-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;border:none;border-radius:99px;min-height:50px;padding:12px 18px;background:var(--mustard);color:var(--wool);font-weight:800;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}
+.sugg-fab:hover{background:#eeb43d}
+body:has(.sugg-fab) .page{padding-bottom:96px}
+.btn.light{background:#fff;color:var(--wool)}
+.btn.light:hover{background:var(--ground)}
+.together.joy{margin-top:8px;color:#f4eff8}
+.together.joy .ic{color:var(--mustard)}
+.tabs{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:99px;box-shadow:var(--lift);margin:0 auto 18px 0;width:max-content;max-width:100%;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:8px;border:none;background:none;border-radius:99px;padding:8px 16px;font-weight:800;min-height:44px;color:var(--muted);white-space:nowrap}
+.tab[aria-selected=true]{background:var(--wool);color:#fff}
+.resum .panel+.panel{margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+.stat b{display:block;font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;font-variation-settings:'opsz' 96}
+.stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:14px;border-bottom:2px solid var(--line)}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:.72rem;color:var(--muted)}
+.bar i{display:block;width:100%;max-width:46px;border-radius:9px 9px 3px 3px;background:var(--teal)}
+.bar.now i{background:var(--mustard)}
+.bar b{color:var(--ink);font-size:.85rem}
+.bar span{white-space:nowrap;padding-top:4px}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tbl-wrap{overflow-x:auto;margin-top:12px;border-radius:var(--rs);border:2px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tbl th{background:var(--ground);text-align:left;font-weight:800;padding:8px 10px;white-space:nowrap}
+.tbl th button{border:none;background:none;font:inherit;font-weight:800;padding:0;display:inline-flex;gap:2px;align-items:center;min-height:32px}
+.tbl th button .ic{width:16px;height:16px}
+.tbl td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:#faf8fc}
+.tbl td.nw{white-space:nowrap}
+.gw th,.gw td{text-align:center}
+.gw td{min-width:84px}
+.gw td .tag{font-size:.75rem;padding:3px 8px;margin:2px}
+.gw td.x{background:repeating-linear-gradient(-45deg,#e6e0ec 0 5px,var(--ground) 5px 10px)}
+.fbchip{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.fbchip.molt_be{background:var(--teal-soft);color:var(--teal-ink)}
+.fbchip.be{background:var(--mustard-soft);color:var(--mustard-ink)}
+.fbchip.cansat{background:var(--plum-soft);color:var(--plum-ink)}
+.fb b{font-size:1.1rem;font-weight:800}
+.fb-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fb-opt{border:2px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px;font-weight:700;min-height:46px}
+.fb-opt.molt_be:hover{border-color:var(--teal);background:var(--teal-soft)}
+.fb-opt.be:hover{border-color:var(--mustard);background:var(--mustard-soft)}
+.fb-opt.cansat:hover{border-color:var(--plum);background:var(--plum-soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin">…</div></div>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script type="module">
+/* ============================================================
+   Visites — app per organitzar visites d'amics i família.
+   Tot el codi és aquí. Capa de dades: Firebase (real) o Demo (local).
+   ============================================================ */
+
+// ---------- Traduccions ----------
+const T = {
+  ca: {
+    loading:'Carregant…', lang:'Castellano', admin:'Administració', exitAdmin:'Sortir d\'administració',
+    noInvite:'Per entrar necessites l\'enllaç d\'invitació. Demana\'l a la família.',
+    welcome:'Benvingut/da!', joinIntro:'Abans de començar, digues-nos qui ets. Només ho hauràs de fer una vegada en aquest mòbil.',
+    name:'El teu nom', namePh:'Ex.: Anna Puig', phone:'Telèfon', phonePh:'Ex.: 600 123 456', enter:'Entrar',
+    errName:'Escriu el teu nom.', errPhone:'Escriu un telèfon vàlid.', errCode:'L\'enllaç d\'invitació no és vàlid o ha caducat. Demana\'n un de nou.',
+    calendar:'Tria quan vols venir', myVisits:'Les meves visites', noMine:'Encara no t\'has apuntat a cap visita.',
+    signUp:"M'hi apunto", full:'Completa', closed:'Tancat', dayClosed:'Aquest dia no hi ha visites.',
+    freeN:'{n} lloc lliure', freeNs:'{n} llocs lliures', youreIn:'Ja hi ets',
+    bookTitle:'Apuntar-se a la visita', people:'Quantes persones veniu?', relation:'Relació amb ell',
+    rel_familia:'Família', rel_amic:'Amic/ga', rel_feina:'Feina', rel_altres:'Altres',
+    comment:'Comentari (opcional)', commentPh:'Ex.: portarem el diari', cancel:'Tornar', confirm:'Confirmar',
+    booked:'Fet! T\'esperem.', slotTaken:'Ostres, aquesta franja s\'acaba d\'omplir. Tria\'n una altra.',
+    cancelVisit:'Anul·lar', cancelQ:'Segur que vols anul·lar aquesta visita?', yesCancel:'Sí, anul·lar', cancelled:'Visita anul·lada.',
+    lostId:'Si canvies de mòbil o esborres les dades del navegador, no podràs anul·lar les teves visites des d\'aquí: avisa la família i ho arreglaran.',
+    notifOn:'Activar avisos', notifTitle:'Avisos', notifDesc:'Et recordarem la visita el dia abans al vespre i 2 hores abans.',
+    notifActive:'Avisos activats en aquest mòbil ✓', notifDenied:'Els avisos estan bloquejats. Activa\'ls a la configuració del mòbil.',
+    notifUnsupported:'Aquest navegador no permet avisos.',
+    iosInstall:'Per rebre avisos a l\'iPhone, primer instal·la l\'app: toca el botó Compartir (el quadrat amb la fletxa) i després «Afegir a la pantalla d\'inici». Obre-la des de la icona i torna a tocar «Activar avisos».',
+    install:'Instal·la l\'app al mòbil', installAndroid:'Al menú del navegador (els tres punts de dalt), tria «Instal·lar aplicació» o «Afegir a la pantalla d\'inici».',
+    people1:'{n} pers.', you:'Tu',
+    adminLogin:'Entra amb el teu compte de Google per administrar.', googleBtn:'Entrar amb Google',
+    notAdmin:'Aquest compte no té permisos d\'administració.', adminTitle:'Panell d\'administració',
+    invite:'Enllaç d\'invitació', inviteDesc:'Comparteix aquest enllaç pel WhatsApp. Només qui el tingui podrà entrar.',
+    copy:'Copiar', copied:'Copiat!', whatsapp:'Enviar per WhatsApp', newCode:'Canviar l\'enllaç',
+    newCodeQ:'Si canvies l\'enllaç, el vell deixarà de servir per a gent nova (qui ja hi és continua entrant). Continuar?',
+    look:'Aspecte', title:'Títol', message:'Missatge de benvinguda', photo:'Foto', changePhoto:'Canviar foto', save:'Desar', saved:'Desat ✓',
+    schedule:'Horari', capacity:'Grups màxims per franja', baseHours:'Franges habituals (cada dia)', daysAhead:'Dies que es poden reservar per endavant',
+    export:'Exportar a Excel', from:'Des de', to:'Fins a', exportBtn:'Descarregar Excel', exportEmpty:'No hi ha visites en aquest període.',
+    editDay:'Editar dia', dayNote:'Nota del dia (la veu tothom)', dayNotePh:'Ex.: avui està cansat, visites curtes',
+    closeDay:'Tancar tot el dia', hoursOfDay:'Franges d\'aquest dia', hNormal:'Normal', hOpen:'Oberta', hClosed:'Tancada',
+    deleteQ:'Esborrar la visita de {nom}?', deleted:'Visita esborrada.',
+    demo:'MODE DEMO: les dades només es guarden en aquest navegador. Codi d\'invitació de prova: demo',
+    draftBanner:"ESBORRANY de proves: les dades són d'exemple i només es guarden en aquest mòbil. Prova-ho tot, també Administració.", draftReset:"Reiniciar l'exemple",
+    suggBtn:"Suggereix una millora", suggTitle:"Què milloraries?", suggText:"Explica què canviaries, afegiries o treuries", suggTextPh:"Ex.: voldria poder veure qui ha vingut el mes passat", suggName:"El teu nom (opcional)", suggSend:"Enviar suggeriment", suggThanks:"Gràcies! Ho hem rebut.", suggErr:"Escriu què milloraries.", suggWhere:"Pantalla: {p}",
+    err:'Hi ha hagut un error. Torna-ho a provar.', offline:'Sense connexió.',
+    pickDay:'Tria un dia del calendari.', lgFree:'Lliure', lgSome:'Amb gent', lgFull:'Complet', lgClosed:'Tancat', lgMine:'La teva visita', lgMost:'Quasi ple', lgOut:'No disponible',
+    prevM:'Mes anterior', nextM:'Mes següent', until:'fins a les', helloTitle:'Hola!',
+    week0:"Aquesta setmana encara no l'ha visitat ningú", week1:"Aquesta setmana l'ha acompanyat *1 persona*", weekN:"Aquesta setmana l'han acompanyat *{n} persones*",
+    empty1:"1 tarda t'espera", emptyN:"{n} tardes t'esperen",
+    joy1:"La darrera visita ha anat de meravella", joyN:"Les darreres {n} visites han anat de meravella",
+    fbQ:"Com ha anat la visita de {dia}?", fbHint:"Només ho veurà la família que ho organitza. No cal respondre.",
+    fb_molt_be:"Molt bé", fb_be:"Bé", fb_cansat:"Una mica cansat", fbNote:"Vols afegir alguna cosa? (opcional)", fbNotePh:"Ex.: ha rigut molt amb les fotos",
+    fbSend:"Enviar", fbThanks:"Gràcies per explicar-ho!", fbHide:"Ara no",
+    tabCal:"Calendari i ajustos", tabSum:"Resum", rsUpdate:"Actualitzar", rsVisits:"visites", rsPeople:"persones", rsUnique:"visitants diferents",
+    rsCover:"tardes amb visita", rsWeekly:"Visites per setmana", rsTable:"Totes les visites", rsFilter:"Filtra per nom, telèfon o comentari",
+    rsVisitors:"Visitants", rsTimes:"Visites", rsLast:"Última visita", rsNone:"No hi ha visites en aquest període.", rsLoading:"Carregant…",
+    rsPersShort:"Pers.", xlsFb:"Com ha anat", xlsFbNote:"Nota de la visita", weekOf:"Setmana del {d}", prevW:"Setmana anterior", nextW:"Setmana següent",
+    xlsDate:'Data', xlsDay:'Dia', xlsSlot:'Franja', xlsName:'Nom', xlsPhone:'Telèfon', xlsPeople:'Persones', xlsRel:'Relació', xlsComment:'Comentari',
+  },
+  es: {
+    loading:'Cargando…', lang:'Català', admin:'Administración', exitAdmin:'Salir de administración',
+    noInvite:'Para entrar necesitas el enlace de invitación. Pídeselo a la familia.',
+    welcome:'¡Bienvenido/a!', joinIntro:'Antes de empezar, dinos quién eres. Solo tendrás que hacerlo una vez en este móvil.',
+    name:'Tu nombre', namePh:'Ej.: Ana Puig', phone:'Teléfono', phonePh:'Ej.: 600 123 456', enter:'Entrar',
+    errName:'Escribe tu nombre.', errPhone:'Escribe un teléfono válido.', errCode:'El enlace de invitación no es válido o ha caducado. Pide uno nuevo.',
+    calendar:'Elige cuándo quieres venir', myVisits:'Mis visitas', noMine:'Todavía no te has apuntado a ninguna visita.',
+    signUp:'Apuntarme', full:'Completa', closed:'Cerrado', dayClosed:'Este día no hay visitas.',
+    freeN:'{n} plaza libre', freeNs:'{n} plazas libres', youreIn:'Ya estás',
+    bookTitle:'Apuntarse a la visita', people:'¿Cuántas personas venís?', relation:'Relación con él',
+    rel_familia:'Familia', rel_amic:'Amigo/a', rel_feina:'Trabajo', rel_altres:'Otros',
+    comment:'Comentario (opcional)', commentPh:'Ej.: traeremos el periódico', cancel:'Volver', confirm:'Confirmar',
+    booked:'¡Hecho! Te esperamos.', slotTaken:'Vaya, esta franja se acaba de llenar. Elige otra.',
+    cancelVisit:'Anular', cancelQ:'¿Seguro que quieres anular esta visita?', yesCancel:'Sí, anular', cancelled:'Visita anulada.',
+    lostId:'Si cambias de móvil o borras los datos del navegador, no podrás anular tus visitas desde aquí: avisa a la familia y lo arreglarán.',
+    notifOn:'Activar avisos', notifTitle:'Avisos', notifDesc:'Te recordaremos la visita el día antes por la noche y 2 horas antes.',
+    notifActive:'Avisos activados en este móvil ✓', notifDenied:'Los avisos están bloqueados. Actívalos en la configuración del móvil.',
+    notifUnsupported:'Este navegador no permite avisos.',
+    iosInstall:'Para recibir avisos en el iPhone, primero instala la app: toca el botón Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio». Ábrela desde el icono y vuelve a tocar «Activar avisos».',
+    install:'Instala la app en el móvil', installAndroid:'En el menú del navegador (los tres puntos de arriba), elige «Instalar aplicación» o «Añadir a pantalla de inicio».',
+    people1:'{n} pers.', you:'Tú',
+    adminLogin:'Entra con tu cuenta de Google para administrar.', googleBtn:'Entrar con Google',
+    notAdmin:'Esta cuenta no tiene permisos de administración.', adminTitle:'Panel de administración',
+    invite:'Enlace de invitación', inviteDesc:'Comparte este enlace por WhatsApp. Solo quien lo tenga podrá entrar.',
+    copy:'Copiar', copied:'¡Copiado!', whatsapp:'Enviar por WhatsApp', newCode:'Cambiar el enlace',
+    newCodeQ:'Si cambias el enlace, el viejo dejará de servir para gente nueva (quien ya está sigue entrando). ¿Continuar?',
+    look:'Aspecto', title:'Título', message:'Mensaje de bienvenida', photo:'Foto', changePhoto:'Cambiar foto', save:'Guardar', saved:'Guardado ✓',
+    schedule:'Horario', capacity:'Grupos máximos por franja', baseHours:'Franjas habituales (cada día)', daysAhead:'Días que se pueden reservar por adelantado',
+    export:'Exportar a Excel', from:'Desde', to:'Hasta', exportBtn:'Descargar Excel', exportEmpty:'No hay visitas en este periodo.',
+    editDay:'Editar día', dayNote:'Nota del día (la ve todo el mundo)', dayNotePh:'Ej.: hoy está cansado, visitas cortas',
+    closeDay:'Cerrar todo el día', hoursOfDay:'Franjas de este día', hNormal:'Normal', hOpen:'Abierta', hClosed:'Cerrada',
+    deleteQ:'¿Borrar la visita de {nom}?', deleted:'Visita borrada.',
+    demo:'MODO DEMO: los datos solo se guardan en este navegador. Código de invitación de prueba: demo',
+    draftBanner:"BORRADOR de prueba: los datos son de ejemplo y solo se guardan en este móvil. Pruébalo todo, también Administración.", draftReset:"Reiniciar el ejemplo",
+    suggBtn:"Sugiere una mejora", suggTitle:"¿Qué mejorarías?", suggText:"Explica qué cambiarías, añadirías o quitarías", suggTextPh:"Ej.: me gustaría ver quién vino el mes pasado", suggName:"Tu nombre (opcional)", suggSend:"Enviar sugerencia", suggThanks:"¡Gracias! Lo hemos recibido.", suggErr:"Escribe qué mejorarías.", suggWhere:"Pantalla: {p}",
+    err:'Ha habido un error. Vuelve a intentarlo.', offline:'Sin conexión.',
+    pickDay:'Elige un día del calendario.', lgFree:'Libre', lgSome:'Con gente', lgFull:'Completo', lgClosed:'Cerrado', lgMine:'Tu visita', lgMost:'Casi lleno', lgOut:'No disponible',
+    prevM:'Mes anterior', nextM:'Mes siguiente', until:'hasta las', helloTitle:'¡Hola!',
+    week0:'Esta semana aún no ha ido nadie', week1:'Esta semana le ha acompañado *1 persona*', weekN:'Esta semana le han acompañado *{n} personas*',
+    empty1:"1 tarde te espera", emptyN:"{n} tardes te esperan",
+    joy1:"La última visita ha ido de maravilla", joyN:"Las últimas {n} visitas han ido de maravilla",
+    fbQ:"¿Qué tal ha ido la visita del {dia}?", fbHint:"Solo lo verá la familia que lo organiza. No hace falta responder.",
+    fb_molt_be:"Muy bien", fb_be:"Bien", fb_cansat:"Un poco cansado", fbNote:"¿Quieres añadir algo? (opcional)", fbNotePh:"Ej.: se ha reído mucho con las fotos",
+    fbSend:"Enviar", fbThanks:"¡Gracias por contarlo!", fbHide:"Ahora no",
+    tabCal:"Calendario y ajustes", tabSum:"Resumen", rsUpdate:"Actualizar", rsVisits:"visitas", rsPeople:"personas", rsUnique:"visitantes distintos",
+    rsCover:"tardes con visita", rsWeekly:"Visitas por semana", rsTable:"Todas las visitas", rsFilter:"Filtra por nombre, teléfono o comentario",
+    rsVisitors:"Visitantes", rsTimes:"Visitas", rsLast:"Última visita", rsNone:"No hay visitas en este periodo.", rsLoading:"Cargando…",
+    rsPersShort:"Pers.", xlsFb:"Qué tal fue", xlsFbNote:"Nota de la visita", weekOf:"Semana del {d}", prevW:"Semana anterior", nextW:"Semana siguiente",
+    xlsDate:'Fecha', xlsDay:'Día', xlsSlot:'Franja', xlsName:'Nombre', xlsPhone:'Teléfono', xlsPeople:'Personas', xlsRel:'Relación', xlsComment:'Comentario',
+  }
+};
+let lang = localStorage.getItem('lang') || ((navigator.language||'ca').startsWith('es') ? 'es' : 'ca');
+const t = (k, v={}) => (T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Dates ----------
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const today = () => ymd(new Date());
+const locale = () => lang === 'es' ? 'es-ES' : 'ca-ES';
+const dayLabel = s => parseYmd(s).toLocaleDateString(locale(), { weekday:'long', day:'numeric', month:'long' });
+const weekday = s => parseYmd(s).toLocaleDateString(locale(), { weekday:'long' });
+const slotLabel = h => `${pad(h)}:00–${pad(h+1)}:00`;
+
+const DEFAULT_CONFIG = { titol:'Visites', missatge:'', foto:'', capacitat:2, hores:[16,17,18,19], diesVista:14 };
+
+// ============================================================
+//  Capa de dades
+// ============================================================
+// ESBORRANY: web de proves amb dades d'exemple i botó de suggeriments (config.js hi posa FORCE_DEMO).
+const DRAFT = !!self.FORCE_DEMO || new URLSearchParams(location.search).has('esborrany');
+const DEMO = DRAFT || !self.FB_CONFIG || !self.FB_CONFIG.apiKey || new URLSearchParams(location.search).has('demo');
+
+// Dades d'exemple (noms inventats) al voltant d'avui
+function sampleDemoData() {
+  const add = i => ymd(addDays(new Date(), i));
+  const db = { config: { ...DEFAULT_CONFIG, titol: 'Visites a casa', missatge: 'Gràcies per venir a fer-li companyia. Cada visita compta.' },
+    secret: { codi: 'demo' }, membres: {}, contactes: {}, visites: {}, dies: {}, tokens: {}, feedback: {}, alegries: {} };
+  const tel = { Laia: '611 222 333', Pere: '622 333 444', Marta: '633 444 555', Jordi: '644 555 666', 'Núria': '655 666 777', Oriol: '666 777 888', Carla: '677 888 999', Pau: '688 999 000' };
+  Object.keys(tel).forEach(n => { db.contactes['x' + n] = { nom: n, telefon: tel[n] }; });
+  const put = (i, h, n, nom, p, rel) => { const d = add(i); db.visites[`${d}_${h}_${n}`] = { data: d, hora: h, n, uid: 'x' + nom, nom, persones: p, relacio: rel || 'amic', comentari: '' }; };
+  put(-6, 17, 0, 'Laia', 2, 'familia'); put(-5, 18, 0, 'Pere', 1); put(-3, 16, 0, 'Marta', 1); put(-2, 17, 0, 'Laia', 1, 'familia'); put(-1, 18, 0, 'Pere', 1);
+  put(1, 16, 0, 'Marta', 1); put(1, 16, 1, 'Jordi', 2); put(1, 17, 0, 'Núria', 1, 'familia'); put(1, 17, 1, 'Oriol', 1); put(1, 18, 0, 'Carla', 3);
+  put(2, 16, 0, 'Carla', 1); put(2, 17, 0, 'Pere', 1); put(3, 18, 0, 'Oriol', 1); put(5, 16, 0, 'Núria', 2, 'familia'); put(5, 17, 0, 'Marta', 1); put(8, 17, 0, 'Pau', 1, 'feina');
+  const fb = (i, h, nom, val, nota) => { const d = add(i), k = `${d}_${h}_0`; db.feedback[k] = { uid: 'x' + nom, data: d, hora: h, nom, valoracio: val, nota }; if (val !== 'cansat') db.alegries[k] = { data: d }; };
+  fb(-6, 17, 'Laia', 'molt_be', 'Ha rigut molt amb les fotos'); fb(-5, 18, 'Pere', 'be', ''); fb(-2, 17, 'Laia', 'cansat', 'Estava una mica adormit');
+  db.dies[add(4)] = { bloquejat: true }; db.dies[add(2)] = { nota: 'Avui està una mica cansat: visites curtes, si us plau.' };
+  return db;
+}
+
+function makeDemoDB() {
+  const KEY = 'visites-demo-db';
+  const load = () => JSON.parse(localStorage.getItem(KEY) || 'null') || (DRAFT ? sampleDemoData() : {
+    config: { ...DEFAULT_CONFIG, titol:'Visites (demo)', missatge:'Gràcies per venir!' },
+    secret: { codi:'demo' }, membres:{}, contactes:{}, visites:{}, dies:{}, tokens:{}
+  });
+  let db = load();
+  const listeners = new Set();
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(db)); listeners.forEach(f => f()); };
+  let uid = localStorage.getItem('visites-demo-uid') || ('u' + Math.random().toString(36).slice(2, 10));
+  localStorage.setItem('visites-demo-uid', uid);
+  let admin = localStorage.getItem('visites-demo-admin') === '1';
+  const sub = f => { listeners.add(f); f(); return () => listeners.delete(f); };
+  return {
+    demo: true,
+    async init() { return { uid, isAdmin: admin, email: admin ? 'admin@demo' : null }; },
+    async getMembre() { return db.membres[uid] || null; },
+    async getContacte() { return db.contactes[uid] || null; },
+    async join(codi, nom, telefon) {
+      if (codi !== db.secret.codi) throw { code:'bad-code' };
+      db.membres[uid] = { codi, creat: Date.now() }; db.contactes[uid] = { nom, telefon }; save();
+    },
+    async saveContacte(nom, telefon) { db.contactes[uid] = { nom, telefon }; save(); },
+    onConfig(cb) { return sub(() => cb({ ...DEFAULT_CONFIG, ...db.config })); },
+    onDies(from, to, cb) { return sub(() => { const o = {}; for (const [k,v] of Object.entries(db.dies)) if (k >= from && k <= to) o[k] = v; cb(o); }); },
+    onVisites(from, to, cb) { return sub(() => cb(Object.entries(db.visites).filter(([,v]) => v.data >= from && v.data <= to).map(([id,v]) => ({ id, ...v })))); },
+    async listVisites(from, to) { return Object.entries(db.visites).filter(([,v]) => v.data >= from && v.data <= to).map(([id,v]) => ({ id, ...v })); },
+    async reservar(v) {
+      const cap = db.config.capacitat;
+      for (let n = 0; n < cap; n++) {
+        const id = `${v.data}_${v.hora}_${n}`;
+        if (!db.visites[id]) { db.visites[id] = { ...v, n, uid, creat: Date.now() }; save(); return id; }
+      }
+      throw { code:'full' };
+    },
+    async cancelar(id) { delete db.visites[id]; save(); },
+    async adminLogin() { admin = true; localStorage.setItem('visites-demo-admin', '1'); return { uid, isAdmin: true, email:'admin@demo' }; },
+    async saveConfig(p) { db.config = { ...db.config, ...p }; save(); },
+    async saveDia(d, p) { db.dies[d] = { ...(db.dies[d]||{}), ...p }; save(); },
+    async getSecret() { return db.secret.codi; },
+    async ensureConfig() {},
+    async setSecret(codi) { db.secret.codi = codi; save(); },
+    async getContactes(uids) { const o = {}; uids.forEach(u => o[u] = db.contactes[u] || {}); return o; },
+    async saveToken() {},
+    async saveFeedback(v, val, nota) { db.feedback = db.feedback || {}; db.alegries = db.alegries || {}; db.feedback[v.id] = { uid, data: v.data, hora: v.hora, nom: v.nom, valoracio: val, nota }; if (val !== 'cansat') db.alegries[v.id] = { data: v.data }; else delete db.alegries[v.id]; save(); },
+    onMyFeedback(cb) { return sub(() => { const o = {}; for (const [k, f] of Object.entries(db.feedback || {})) if (f.uid === uid) o[k] = f; cb(o); }); },
+    async listFeedback(from, to) { const o = {}; for (const [k, f] of Object.entries(db.feedback || {})) if (f.data >= from && f.data <= to) o[k] = f; return o; },
+    onAlegries(from, cb) { return sub(() => cb(Object.values(db.alegries || {}).filter(a => a.data >= from).length)); },
+    async listDies(from, to) { const o = {}; for (const [k, v] of Object.entries(db.dies)) if (k >= from && k <= to) o[k] = v; return o; },
+    messagingSupported: async () => false,
+  };
+}
+
+async function makeFirebaseDB() {
+  const V = '10.12.2', B = `https://www.gstatic.com/firebasejs/${V}`;
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(`${B}/firebase-app.js`), import(`${B}/firebase-auth.js`), import(`${B}/firebase-firestore.js`)
+  ]);
+  const app = initializeApp(self.FB_CONFIG);
+  const auth = A.getAuth(app);
+  const fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+  const D = (...p) => F.doc(fs, ...p);
+  let user = null, isAdmin = false;
+
+  const checkAdmin = async () => {
+    isAdmin = false;
+    if (user && user.email && user.emailVerified) {
+      try { isAdmin = (await F.getDoc(D('admins', user.email.toLowerCase()))).exists(); } catch { isAdmin = false; }
+    }
+    return isAdmin;
+  };
+  const who = () => ({ uid: user.uid, isAdmin, email: user.email });
+
+  return {
+    demo: false, app,
+    async init() {
+      await new Promise(res => { const off = A.onAuthStateChanged(auth, u => { off(); user = u; res(); }); });
+      if (!user) user = (await A.signInAnonymously(auth)).user;
+      await checkAdmin();
+      return who();
+    },
+    async getMembre() { const s = await F.getDoc(D('membres', user.uid)); return s.exists() ? s.data() : null; },
+    async getContacte() { try { const s = await F.getDoc(D('contactes', user.uid)); return s.exists() ? s.data() : null; } catch { return null; } },
+    async join(codi, nom, telefon) {
+      const b = F.writeBatch(fs);
+      b.set(D('membres', user.uid), { codi, creat: F.serverTimestamp() });
+      b.set(D('contactes', user.uid), { nom, telefon, actualitzat: F.serverTimestamp() });
+      try { await b.commit(); } catch (e) { if (e.code === 'permission-denied') throw { code:'bad-code' }; throw e; }
+    },
+    async saveContacte(nom, telefon) { await F.setDoc(D('contactes', user.uid), { nom, telefon, actualitzat: F.serverTimestamp() }); },
+    onConfig(cb) { return F.onSnapshot(D('config', 'general'), s => cb({ ...DEFAULT_CONFIG, ...(s.data()||{}) }), e => console.warn(e)); },
+    onDies(from, to, cb) {
+      const q = F.query(F.collection(fs, 'dies'), F.where(F.documentId(), '>=', from), F.where(F.documentId(), '<=', to));
+      return F.onSnapshot(q, s => { const o = {}; s.forEach(d => o[d.id] = d.data()); cb(o); }, e => console.warn(e));
+    },
+    onVisites(from, to, cb) {
+      const q = F.query(F.collection(fs, 'visites'), F.where('data', '>=', from), F.where('data', '<=', to));
+      return F.onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), e => console.warn(e));
+    },
+    async listVisites(from, to) {
+      const q = F.query(F.collection(fs, 'visites'), F.where('data', '>=', from), F.where('data', '<=', to));
+      return (await F.getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async reservar(v, cap) {
+      for (let n = 0; n < cap; n++) {
+        const ref = D('visites', `${v.data}_${v.hora}_${n}`);
+        try {
+          const ok = await F.runTransaction(fs, async tx => {
+            const s = await tx.get(ref);
+            if (s.exists()) return false;
+            tx.set(ref, { ...v, n, uid: user.uid, creat: F.serverTimestamp() });
+            return true;
+          });
+          if (ok) return ref.id;
+        } catch (e) { if (e.code !== 'permission-denied' && e.code !== 'aborted') throw e; }
+      }
+      throw { code:'full' };
+    },
+    async cancelar(id) { await F.deleteDoc(D('visites', id)); },
+    async adminLogin() {
+      const prov = new A.GoogleAuthProvider();
+      prov.setCustomParameters({ prompt:'select_account' });
+      try {
+        if (user && user.isAnonymous) user = (await A.linkWithPopup(user, prov)).user;
+        else user = (await A.signInWithPopup(auth, prov)).user;
+      } catch (e) {
+        if (e.code === 'auth/credential-already-in-use' || e.code === 'auth/email-already-in-use') {
+          const cred = A.GoogleAuthProvider.credentialFromError(e);
+          user = (await A.signInWithCredential(auth, cred)).user;
+        } else throw e;
+      }
+      await checkAdmin();
+      return who();
+    },
+    async saveConfig(p) { await F.setDoc(D('config', 'general'), p, { merge: true }); },
+    async saveDia(d, p) { await F.setDoc(D('dies', d), p, { merge: true }); },
+    async getSecret() { const s = await F.getDoc(D('config', 'secret')); return s.exists() ? s.data().codi : ''; },
+    async ensureConfig() { const s = await F.getDoc(D('config', 'general')); if (!s.exists()) { const { foto, ...rest } = DEFAULT_CONFIG; await F.setDoc(D('config', 'general'), rest); } },
+    async setSecret(codi) { await F.setDoc(D('config', 'secret'), { codi }); },
+    async getContactes(uids) {
+      const o = {};
+      await Promise.all(uids.map(async u => { try { const s = await F.getDoc(D('contactes', u)); o[u] = s.exists() ? s.data() : {}; } catch { o[u] = {}; } }));
+      return o;
+    },
+    async saveFeedback(v, val, nota) {
+      const b = F.writeBatch(fs);
+      b.set(D('feedback', v.id), { uid: user.uid, data: v.data, hora: v.hora, nom: v.nom, valoracio: val, nota, creat: F.serverTimestamp() });
+      if (val !== 'cansat') b.set(D('alegries', v.id), { data: v.data }); else b.delete(D('alegries', v.id));
+      await b.commit();
+    },
+    onMyFeedback(cb) {
+      const q = F.query(F.collection(fs, 'feedback'), F.where('uid', '==', user.uid));
+      return F.onSnapshot(q, s => { const o = {}; s.forEach(d => o[d.id] = d.data()); cb(o); }, e => console.warn(e));
+    },
+    async listFeedback(from, to) {
+      const q = F.query(F.collection(fs, 'feedback'), F.where('data', '>=', from), F.where('data', '<=', to));
+      const o = {}; (await F.getDocs(q)).forEach(d => o[d.id] = d.data()); return o;
+    },
+    onAlegries(from, cb) {
+      const q = F.query(F.collection(fs, 'alegries'), F.where('data', '>=', from));
+      return F.onSnapshot(q, s => cb(s.size), e => console.warn(e));
+    },
+    async listDies(from, to) {
+      const q = F.query(F.collection(fs, 'dies'), F.where(F.documentId(), '>=', from), F.where(F.documentId(), '<=', to));
+      const o = {}; (await F.getDocs(q)).forEach(d => o[d.id] = d.data()); return o;
+    },
+    async saveToken(token) {
+      await F.setDoc(D('tokens', user.uid), { token, idioma: lang, admin: isAdmin, actualitzat: F.serverTimestamp() });
+    },
+    async messagingSupported() {
+      try { const M = await import(`${B}/firebase-messaging.js`); return await M.isSupported(); } catch { return false; }
+    },
+    async enableMessaging(swReg) {
+      const M = await import(`${B}/firebase-messaging.js`);
+      const messaging = M.getMessaging(app);
+      const token = await M.getToken(messaging, { vapidKey: self.FB_VAPID, serviceWorkerRegistration: swReg });
+      if (token) await this.saveToken(token);
+      M.onMessage(messaging, p => toast((p.notification && (p.notification.title + ' — ' + p.notification.body)) || ''));
+      return token;
+    },
+  };
+}
+
+// ============================================================
+//  Estat i arrencada
+// ============================================================
+const S = { db:null, me:null, membre:null, contacte:null, config:{...DEFAULT_CONFIG}, dies:{}, visites:[], adminMode:false, view:'loading', unsubs:[], swReg:null, myFb:{}, alegries:0, admTab:'cal', resum:null,
+  selDay: today(), month: (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })() };
+const $app = document.getElementById('app');
+const $dlg = document.getElementById('dlg');
+
+function toast(msg, ms = 2800) {
+  const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d); setTimeout(() => d.remove(), ms);
+}
+
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+async function boot() {
+  const url = new URL(location.href);
+  const c = url.searchParams.get('c');
+  if (c) { localStorage.setItem('visites-codi', c.trim()); url.searchParams.delete('c'); history.replaceState(null, '', url.pathname + url.search + url.hash); }
+  if (DRAFT && !localStorage.getItem('visites-codi')) localStorage.setItem('visites-codi', 'demo');
+  if ('serviceWorker' in navigator) {
+    try { S.swReg = await navigator.serviceWorker.register('./sw.js', { scope: './' }); } catch (e) { console.warn('SW', e); }
+  }
+  try {
+    S.db = DEMO ? makeDemoDB() : await makeFirebaseDB();
+    S.me = await S.db.init();
+    S.membre = await S.db.getMembre().catch(() => null);
+  } catch (e) { console.error(e); $app.innerHTML = `<div class="spin">${esc(t('err'))}</div>`; return; }
+  if (S.membre || S.me.isAdmin) startData();
+  else S.view = localStorage.getItem('visites-codi') ? 'join' : 'noinvite';
+  render();
+}
+
+function range() {
+  const from = today();
+  const to = ymd(addDays(new Date(), Math.max(1, S.config.diesVista || 14) - 1));
+  return { from, to };
+}
+
+function startData() {
+  S.view = 'main';
+  S.unsubs.forEach(f => f && f()); S.unsubs = [];
+  S.db.getContacte().then(c => { S.contacte = c; render(); });
+  S.unsubs.push(S.db.onConfig(cfg => {
+    const oldDays = S.config.diesVista; S.config = cfg;
+    document.title = cfg.titol || 'Visites';
+    if (oldDays !== cfg.diesVista) subscribeRange();
+    render();
+  }));
+  S.unsubs.push(S.db.onMyFeedback(f => { S.myFb = f; render(); }));
+  S.unsubs.push(S.db.onAlegries(ymd(addDays(new Date(), -14)), n => { S.alegries = n; render(); }));
+  subscribeRange();
+}
+let rangeUnsubs = [];
+// Rang de dades a escoltar: la finestra reservable + el mes que s'està mirant.
+function subRange() {
+  const { from, to } = range();
+  const ms = ymd(S.month), me = ymd(new Date(S.month.getFullYear(), S.month.getMonth() + 1, 0));
+  const now = new Date(), ws = ymd(addDays(now, -((now.getDay() + 6) % 7)));
+  const lo = [ms, from, ws, ymd(addDays(now, -7))].sort()[0];
+  return { from: lo, to: me > to ? me : to };
+}
+function subscribeRange() {
+  rangeUnsubs.forEach(f => f && f());
+  const { from, to } = subRange();
+  rangeUnsubs = [
+    S.db.onDies(from, to, d => { S.dies = d; render(); }),
+    S.db.onVisites(from, to, v => { S.visites = v; render(); }),
+  ];
+}
+
+// ============================================================
+//  Lògica de franges
+// ============================================================
+function hoursForDay(d) {
+  const dia = S.dies[d] || {};
+  const base = S.config.hores || [];
+  const set = new Set([...base, ...(dia.horesObertes || [])]);
+  (dia.horesTancades || []).forEach(h => set.delete(h));
+  let hours = [...set].sort((a, b) => a - b);
+  if (d === today()) { const now = new Date().getHours(); hours = hours.filter(h => h + 1 > now); }
+  return hours;
+}
+const visitsAt = (d, h) => S.visites.filter(v => v.data === d && v.hora === h).sort((a, b) => a.n - b.n);
+const relLabel = r => r ? t('rel_' + r) : '';
+
+// ============================================================
+//  Renderitzat
+// ============================================================
+// Icones (traç únic, 24x24)
+const IC = {
+  left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>',
+  bell:'<path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>',
+  down:'<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5"/><path d="M12 4v12"/>',
+  link:'<path d="M9 15l6-6"/><path d="M11 6l.5-.5a5 5 0 0 1 7 7l-.5.5"/><path d="M13 18l-.5.5a5 5 0 0 1-7-7l.5-.5"/>',
+  brush:'<path d="M12 21a9 9 0 1 1 0-18c4.97 0 9 3.6 9 8a4 4 0 0 1-4 4h-2a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  note:'<path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
+  heart:'<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>', globe:'<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  edit:'<path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4"/>', send:'<path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1L21 3"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  refresh:'<path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4"/>', check:'<path d="M5 12l5 5L20 7"/>',
+  cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>', chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>',
+  sortUp:'<path d="M8 14l4-4 4 4"/>', sortDown:'<path d="M8 10l4 4 4-4"/>', users:'<circle cx="9" cy="8" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>',
+};
+const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+function render() {
+  const v = S.view;
+  let html = (S.db && S.db.demo) ? `<div class="demo">${esc(t(DRAFT ? 'draftBanner' : 'demo'))}${DRAFT ? ` <button class="linkbtn" style="color:inherit;min-height:0" data-act="resetDemo">${esc(t('draftReset'))}</button>` : ''}</div>` : '';
+  if (DRAFT && v !== 'loading') html += `<button class="sugg-fab" data-act="sugg">${ic('edit')}${esc(t('suggBtn'))}</button>`;
+  if (v === 'loading') html += `<div class="spin">${esc(t('loading'))}</div>`;
+  else if (v === 'noinvite') html += viewNoInvite();
+  else if (v === 'join') html += viewJoin();
+  else if (v === 'main') html += S.adminMode ? viewAdmin() : viewMain();
+  else if (v === 'adminLogin') html += viewAdminLogin();
+  // No redibuixar formularis mentre s'hi escriu
+  const active = document.activeElement;
+  if (active && active.closest && active.closest('form[data-form]') && $app.contains(active) && v === 'main') { pendingRender = true; return; }
+  $app.innerHTML = html;
+  if (v === 'main' && S.adminMode) afterAdminRender();
+}
+let pendingRender = false;
+document.addEventListener('focusout', () => { if (pendingRender) setTimeout(() => { if (pendingRender) { pendingRender = false; render(); } }, 300); });
+
+const langChip = () => `<button class="chip" data-act="lang">${ic('globe')}${esc(t('lang'))}</button>`;
+const justBooked = () => S.justBooked && (Date.now() - S.justBooked.at < 1600) ? S.justBooked : null;
+
+// Quantes persones l'han acompanyat aquesta setmana (dl–dg) i quantes tardes properes estan buides
+function together() {
+  const now = new Date(), mon = addDays(now, -((now.getDay() + 6) % 7));
+  const ws = ymd(mon), we = ymd(addDays(mon, 6));
+  const people = S.visites.filter(v => v.data >= ws && v.data <= we).reduce((n, v) => n + (v.persones || 1), 0);
+  let empty = 0;
+  for (let i = 0; i < 7; i++) { const d = ymd(addDays(now, i)); if (selectableDay(d, false) && dayStatus(d) === 'free') empty++; }
+  return { people, empty };
+}
+
+function shell() {
+  const c = S.config, g = together();
+  const img = c.foto ? `<img src="${esc(c.foto)}" alt="">` : `<span>${ic('heart', 'lg')}</span>`;
+  const knots = `<span class="knots" aria-hidden="true"><i style="background:var(--mustard)"></i><i style="background:var(--teal)"></i><i style="background:var(--plum)"></i></span>`;
+  const line = esc(g.people ? t(g.people === 1 ? 'week1' : 'weekN', { n: g.people }) : t('week0'));
+  const emptyTxt = g.empty ? ` · ${t(g.empty === 1 ? 'empty1' : 'emptyN', { n: g.empty })}` : '';
+  const joy = S.alegries ? t(S.alegries === 1 ? 'joy1' : 'joyN', { n: S.alegries }) : '';
+  return `<header class="shell"><div class="shell-in">
+    <div class="bar">${langChip()}</div>
+    <div class="who-row"><div class="yarn">${img}</div><div><h1>${esc(c.titol || 'Visites')}</h1>${c.missatge ? `<p class="msg">${esc(c.missatge)}</p>` : ''}</div></div>
+    <div class="together">${knots}<span>${line.replace(/\*(.+?)\*/, '<b>$1</b>')}${esc(emptyTxt)}</span></div>
+    ${joy ? `<div class="together joy">${ic('heart')}<span>${esc(joy)}</span></div>` : ''}
+  </div></header>`;
+}
+
+function footerAdmin() {
+  return `<div class="foot"><button class="linkbtn" data-act="admin">${esc(S.adminMode ? t('exitAdmin') : t('admin'))}</button></div>`;
+}
+
+function blanketArt() { return `<div class="blanket-art" aria-hidden="true">${'<i></i>'.repeat(12)}</div>`; }
+
+function viewNoInvite() {
+  return `<div class="hello"><div class="bar"><span></span>${langChip()}</div><div class="hello-in">
+    ${blanketArt()}<h1>${esc(t('helloTitle'))}</h1><p class="lead">${esc(t('noInvite'))}</p>
+    ${footerAdmin()}</div></div>`;
+}
+
+function viewJoin(err = '') {
+  return `<div class="hello"><div class="bar"><span></span>${langChip()}</div><div class="hello-in">
+    ${blanketArt()}<h1>${esc(t('welcome'))}</h1><p class="lead">${esc(t('joinIntro'))}</p>
+    <form class="panel" data-form="join" novalidate>
+      <label for="jn" style="margin-top:0">${esc(t('name'))}</label><input id="jn" name="nom" type="text" autocomplete="name" placeholder="${esc(t('namePh'))}" maxlength="60">
+      <label for="jp">${esc(t('phone'))}</label><input id="jp" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="${esc(t('phonePh'))}" maxlength="30">
+      <div class="err" id="joinErr" role="alert">${esc(err)}</div>
+      <button class="btn block" style="margin-top:16px" type="submit">${esc(t('enter'))}</button>
+    </form>${footerAdmin()}</div></div>`;
+}
+
+function viewMain() {
+  const left = `<h2 class="sec-h">${ic('cal')}${esc(t('calendar'))}</h2>` + monthGrid(false);
+  let right = feedbackBlock() + (selectableDay(S.selDay, false) ? dayCard(S.selDay, false) : `<div class="panel"><p class="muted">${esc(t('pickDay'))}</p></div>`);
+  right += myVisitsBlock() + installBlock();
+  return shell() + `<main class="page"><div class="cols"><section>${left}</section><section>${right}</section></div>${footerAdmin()}</main>`;
+}
+
+// ---------- Calendari: la manta ----------
+function selectableDay(d, admin) { if (admin) return true; const { from, to } = range(); return d >= from && d <= to; }
+function dayFill(d) {
+  const dia = S.dies[d] || {};
+  if (dia.bloquejat) return { st: 'closed' };
+  const hours = hoursForDay(d);
+  if (!hours.length) return { st: 'closed' };
+  const cap = S.config.capacitat || 1, total = hours.length * cap;
+  const booked = hours.reduce((n, h) => n + Math.min(cap, visitsAt(d, h).length), 0);
+  return { st: booked === 0 ? 'free' : booked < total ? 'some' : 'full', ratio: booked / total };
+}
+function dayStatus(d) { return dayFill(d).st; }
+function monthGrid(admin) {
+  const y = S.month.getFullYear(), m = S.month.getMonth();
+  const first = new Date(y, m, 1), nDays = new Date(y, m + 1, 0).getDate();
+  const offset = (first.getDay() + 6) % 7;
+  const { from, to } = range();
+  const prevEnd = ymd(new Date(y, m, 0)), nextStart = ymd(new Date(y, m + 1, 1));
+  const canPrev = admin || prevEnd >= from, canNext = admin || nextStart <= to;
+  const title = new Intl.DateTimeFormat(locale(), { month: 'long' }).format(first).replace(/^(de |d')/, '') + ' ' + y;
+  const wd = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'short' }).replace('.', '').slice(0, 2));
+  const mine = new Set(S.visites.filter(v => v.uid === S.me.uid).map(v => v.data));
+  const jb = justBooked();
+  let cells = '';
+  for (let i = 0; i < offset; i++) cells += '<span></span>';
+  for (let day = 1; day <= nDays; day++) {
+    const d = `${y}-${pad(m + 1)}-${pad(day)}`;
+    const ok = selectableDay(d, admin);
+    const f = ok ? dayFill(d) : { st: 'out' };
+    const rings = f.st === 'some' ? (f.ratio <= 1 / 3 ? 'r1' : f.ratio <= 2 / 3 ? 'r2' : 'r3') : '';
+    const cls = ['cd', f.st, rings, d === S.selDay ? 'sel' : '', d === today() ? 'tod' : '', mine.has(d) ? 'mine' : ''].join(' ');
+    const stitch = mine.has(d) ? `<svg class="stitch${jb && jb.d === d ? ' new' : ''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="14"/></svg>` : '';
+    const stTxt = { free: t('lgFree'), some: t('lgSome'), full: t('lgFull'), closed: t('lgClosed'), out: '' }[f.st];
+    cells += `<button class="${cls}" ${ok ? `data-act="selDay" data-d="${d}"` : 'disabled'} aria-label="${esc(dayLabel(d) + (stTxt ? ', ' + stTxt : '') + (mine.has(d) ? ', ' + t('lgMine') : ''))}" aria-pressed="${d === S.selDay}">${day}${stitch}</button>`;
+  }
+  return `<div class="panel">
+    <div class="calhead"><button class="nav" data-act="prevMonth" ${canPrev ? '' : 'disabled'} aria-label="${esc(t('prevM'))}">${ic('left')}</button>
+      <b class="cap" aria-live="polite">${esc(title)}</b>
+      <button class="nav" data-act="nextMonth" ${canNext ? '' : 'disabled'} aria-label="${esc(t('nextM'))}">${ic('right')}</button></div>
+    <div class="calgrid">${wd.map(w => `<span class="wd">${esc(w)}</span>`).join('')}${cells}</div>
+    <div class="legend"><span><i class="lgd"></i>${esc(t('lgFree'))}</span><span><i class="lgd some"></i>${esc(t('lgSome'))}</span><span><i class="lgd most"></i>${esc(t('lgMost'))}</span><span><i class="lgd full"></i>${esc(t('lgFull'))}</span><span><i class="lgd closed"></i>${esc(t('lgClosed'))}</span><span><i class="lgd mine"></i>${esc(t('lgMine'))}</span>${admin ? '' : `<span><i class="lgd out"></i>${esc(t('lgOut'))}</span>`}</div>
+  </div>`;
+}
+
+function installBlock() {
+  if (isStandalone) return '';
+  return `<div class="panel install" style="margin-top:14px">${ic('phone', 'lg')}<div><b>${esc(t('install'))}</b><p class="fine" style="margin-top:4px">${esc(isIOS ? t('iosInstall') : t('installAndroid'))}</p></div></div>`;
+}
+
+function myVisitsBlock() {
+  const mine = S.visites.filter(v => v.uid === S.me.uid && v.data >= today()).sort((a, b) => (a.data + pad(a.hora)).localeCompare(b.data + pad(b.hora)));
+  let html = `<h2 class="sec-h" style="margin-top:22px">${ic('heart')}${esc(t('myVisits'))}</h2><div class="panel">`;
+  if (!mine.length) html += `<p class="muted">${esc(t('noMine'))}</p>`;
+  mine.forEach(v => {
+    const dt = parseYmd(v.data);
+    html += `<div class="mine-row"><div class="mine-dot">${dt.getDate()}<small>${esc(dt.toLocaleDateString(locale(), { month: 'short' }).replace('.', ''))}</small></div>
+      <div style="flex:1;min-width:0"><b class="cap">${esc(weekday(v.data))}</b><div class="muted" style="font-size:.9rem">${slotLabel(v.hora)} · ${esc(t('people1', { n: v.persones }))}</div></div>
+      <button class="btn ghost sm" data-act="cancel" data-id="${esc(v.id)}">${esc(t('cancelVisit'))}</button></div>`;
+  });
+  html += notifBlock();
+  if (mine.length) html += `<p class="fine">${esc(t('lostId'))}</p>`;
+  return html + `</div>`;
+}
+
+function notifBlock() {
+  if (S.db.demo) return '';
+  const perm = ('Notification' in self) ? Notification.permission : 'unsupported';
+  let inner;
+  if (perm === 'granted' && localStorage.getItem('visites-notif') === '1') inner = `<p style="margin-top:6px;font-weight:700">${ic('check')} ${esc(t('notifActive'))}</p>`;
+  else if (perm === 'denied') inner = `<p style="margin-top:6px">${esc(t('notifDenied'))}</p>`;
+  else inner = `<button class="btn teal sm" data-act="notif">${ic('bell')}${esc(t('notifOn'))}</button>`;
+  return `<div class="info">${ic('bell', 'lg')}<div><b>${esc(t('notifTitle'))}</b><p>${esc(t('notifDesc'))}</p>${inner}</div></div>`;
+}
+
+function dayCard(d, admin) {
+  const dia = S.dies[d] || {};
+  const jb = justBooked();
+  let html = `<div class="panel day"><div class="row" style="align-items:center;justify-content:space-between"><h2 class="cap" style="flex:1">${esc(dayLabel(d))}</h2>`;
+  if (admin) html += `<button class="btn ghost sm" style="flex:none" data-act="editDay" data-d="${d}">${ic('edit')}${esc(t('editDay'))}</button>`;
+  html += `</div>`;
+  if (dia.nota) html += `<div class="nota">${ic('note')}<span>${esc(dia.nota)}</span></div>`;
+  if (dia.bloquejat) return html + `<p class="closed-txt">${esc(t('dayClosed'))}</p></div>`;
+  const hours = hoursForDay(d);
+  if (!hours.length) return html + `<p class="closed-txt">${esc(t('dayClosed'))}</p></div>`;
+  const cap = S.config.capacitat || 1;
+  hours.forEach(h => {
+    const vs = visitsAt(d, h);
+    const mineHere = vs.some(v => v.uid === S.me.uid);
+    const freeN = Math.max(0, cap - vs.length);
+    const tags = vs.map(v => {
+      const mine = v.uid === S.me.uid;
+      const pop = mine && jb && jb.d === d && jb.h === h ? ' pop' : '';
+      const label = `${esc(mine && !admin ? t('you') : v.nom)}${v.persones > 1 ? ' · ' + v.persones : ''}`;
+      const del = admin ? `<button aria-label="${esc(t('deleteQ', { nom: v.nom }))}" data-act="adminDel" data-id="${esc(v.id)}" data-nom="${esc(v.nom)}">${ic('x')}</button>` : '';
+      return `<span class="tag n${(v.n || 0) % 3}${mine ? ' mine' : ''}${pop}">${label}${del}</span>`;
+    }).join('');
+    let action;
+    if (admin) action = `<span class="badge">${vs.length}/${cap}</span>`;
+    else if (mineHere) action = `<span class="badge in">${ic('check')}${esc(t('youreIn'))}</span>`;
+    else if (freeN <= 0) action = `<span class="badge">${esc(t('full'))}</span>`;
+    else action = `<button class="btn sm" data-act="book" data-d="${d}" data-h="${h}">${esc(t('signUp'))}</button>`;
+    const freeTxt = (!admin && freeN > 0 && !mineHere && !vs.length) ? `<span class="hole">${esc(t(freeN === 1 ? 'freeN' : 'freeNs', { n: freeN }))}</span>` : '';
+    html += `<div class="slot"><div class="t-h">${pad(h)}:00<small>${esc(t('until'))} ${pad(h + 1)}:00</small></div><div class="names">${tags}${freeTxt}</div><div>${action}</div></div>`;
+  });
+  return html + `</div>`;
+}
+
+function viewAdminLogin(err = '') {
+  return `<div class="hello"><div class="bar"><span></span>${langChip()}</div><div class="hello-in">
+    ${blanketArt()}<h1>${esc(t('admin'))}</h1><p class="lead">${esc(t('adminLogin'))}</p>
+    <div><button class="btn light" data-act="google">${esc(t('googleBtn'))}</button></div><div class="err" style="color:#ffb3c0" role="alert">${esc(err)}</div>
+    <div class="foot"><button class="linkbtn" data-act="backFromLogin">${esc(t('cancel'))}</button></div></div></div>`;
+}
+
+function viewAdmin() {
+  const c = S.config;
+  const { to } = range();
+  const hoursChecks = Array.from({ length: 14 }, (_, i) => i + 8).map(h =>
+    `<label><input type="checkbox" name="h" value="${h}" ${c.hores.includes(h) ? 'checked' : ''}> ${pad(h)}–${pad(h+1)}</label>`).join('');
+  const tabs = `<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="${S.admTab === 'cal'}" data-act="tab" data-t="cal">${ic('cal')}${esc(t('tabCal'))}</button><button class="tab" role="tab" aria-selected="${S.admTab === 'sum'}" data-act="tab" data-t="sum">${ic('chart')}${esc(t('tabSum'))}</button></div>`;
+  if (S.admTab === 'sum') return shell() + `<main class="page">${tabs}<div class="resum">${viewResum()}</div>${footerAdmin()}</main>`;
+  const left = `<h2 class="sec-h">${ic('cal')}${esc(t('calendar'))}</h2>` + monthGrid(true) + `<div style="margin-top:14px">${dayCard(S.selDay, true)}</div>`;
+  let right = `<h2 class="sec-h">${ic('users')}${esc(t('adminTitle'))}</h2><div class="adm">`;
+  right += `<div class="panel"><h3>${ic('link')}${esc(t('invite'))}</h3><p class="fine" style="margin-top:6px">${esc(t('inviteDesc'))}</p>
+    <input type="text" id="inviteUrl" readonly value="${esc(inviteUrl || '…')}" style="margin-top:10px">
+    <div class="row wrap" style="margin-top:10px"><button class="btn sm" data-act="copyInvite">${ic('copy')}${esc(t('copy'))}</button>
+    <button class="btn teal sm" data-act="waInvite">${ic('send')}${esc(t('whatsapp'))}</button>
+    <button class="btn ghost sm" data-act="newCode">${ic('refresh')}${esc(t('newCode'))}</button></div></div>`;
+  right += `<div class="panel"><h3>${ic('brush')}${esc(t('look'))}</h3><form data-form="look">
+    <label for="lt">${esc(t('title'))}</label><input id="lt" name="titol" type="text" maxlength="60" value="${esc(c.titol)}">
+    <label for="lm">${esc(t('message'))}</label><textarea id="lm" name="missatge" maxlength="500">${esc(c.missatge)}</textarea>
+    <label for="photoIn">${esc(t('photo'))}</label><div class="photo-pick">${c.foto ? `<img src="${esc(c.foto)}" alt="">` : ''}<input type="file" accept="image/*" id="photoIn"></div>
+    <button class="btn" style="margin-top:14px" type="submit">${esc(t('save'))}</button></form></div>`;
+  right += `<div class="panel"><h3>${ic('clock')}${esc(t('schedule'))}</h3><form data-form="sched">
+    <div class="row"><div><label for="sc">${esc(t('capacity'))}</label><input id="sc" name="cap" type="number" min="1" max="10" value="${c.capacitat}"></div>
+    <div><label for="sd">${esc(t('daysAhead'))}</label><input id="sd" name="dies" type="number" min="1" max="120" value="${c.diesVista}"></div></div>
+    <label>${esc(t('baseHours'))}</label><div class="hours">${hoursChecks}</div>
+    <button class="btn" style="margin-top:14px" type="submit">${esc(t('save'))}</button></form></div>`;
+  right += `<div class="panel"><h3>${ic('down')}${esc(t('export'))}</h3><form data-form="export"><div class="row">
+    <div><label for="ef">${esc(t('from'))}</label><input id="ef" name="from" type="date" value="${ymd(addDays(new Date(), -30))}"></div>
+    <div><label for="et">${esc(t('to'))}</label><input id="et" name="to" type="date" value="${to}"></div></div>
+    <button class="btn teal" style="margin-top:14px" type="submit">${ic('down')}${esc(t('exportBtn'))}</button></form></div></div>`;
+  return shell() + `<main class="page">${tabs}<div class="cols"><section>${left}</section><section>${right}</section></div>${footerAdmin()}</main>`;
+}
+
+// ---------- Comentari voluntari de la visita ----------
+function pendingFeedback() {
+  const now = new Date(), t0 = today(), lo = ymd(addDays(now, -7));
+  const hidden = JSON.parse(localStorage.getItem('visites-fb-hide') || '[]');
+  return S.visites.filter(v => v.uid === S.me.uid && v.data >= lo && (v.data < t0 || (v.data === t0 && v.hora + 1 <= now.getHours())) && !S.myFb[v.id] && !hidden.includes(v.id))
+    .sort((a, b) => (b.data + pad(b.hora)).localeCompare(a.data + pad(a.hora)));
+}
+function feedbackBlock() {
+  const list = pendingFeedback().slice(0, 2);
+  return list.map(v => `<div class="panel fb" style="margin-bottom:14px"><b class="cap">${esc(t('fbQ', { dia: weekday(v.data) }))}</b><p class="fine" style="margin-top:4px">${esc(t('fbHint'))}</p>
+    <div class="fb-opts">${['molt_be', 'be', 'cansat'].map(k => `<button class="fb-opt ${k}" data-act="fb" data-id="${esc(v.id)}" data-v="${k}">${esc(t('fb_' + k))}</button>`).join('')}</div>
+    <button class="linkbtn" data-act="fbHide" data-id="${esc(v.id)}">${esc(t('fbHide'))}</button></div>`).join('');
+}
+function feedbackDlg(id, val) {
+  const v = S.visites.find(x => x.id === id); if (!v) return;
+  openDlg(`<h3>${esc(t('fb_' + val))}</h3><p class="muted"><span class="cap">${esc(dayLabel(v.data))}</span> · ${slotLabel(v.hora)}</p>
+    <form data-dlg="fb"><label for="fbn">${esc(t('fbNote'))}</label><textarea id="fbn" name="nota" maxlength="500" placeholder="${esc(t('fbNotePh'))}"></textarea>
+    <div class="dlg-actions"><button type="button" class="btn ghost" data-close>${esc(t('cancel'))}</button><button class="btn" type="submit">${esc(t('fbSend'))}</button></div></form>`);
+  const f = $dlg.querySelector('form'); $dlg.querySelector('[data-close]').onclick = closeDlg;
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = f.querySelector('[type=submit]'); b.disabled = true;
+    try { await S.db.saveFeedback(v, val, f.nota.value.trim()); closeDlg(); toast(t('fbThanks')); }
+    catch (er) { console.warn(er); toast(t('err')); b.disabled = false; }
+  };
+}
+
+// ---------- Resum per a l'administració ----------
+function rsDefaults() {
+  const n = new Date();
+  return { from: ymd(addDays(n, -((n.getDay() + 6) % 7) - 14)), to: ymd(addDays(n, 14)), week: ymd(addDays(n, -((n.getDay() + 6) % 7))), filter: '', sort: { k: 'data', dir: 1 }, data: null, loading: false };
+}
+async function loadResum() {
+  const R = S.resum; R.loading = true; render();
+  try {
+    const vs = await S.db.listVisites(R.from, R.to);
+    const [contacts, fbs, dies] = await Promise.all([S.db.getContactes([...new Set(vs.map(v => v.uid))]), S.db.listFeedback(R.from, R.to), S.db.listDies(R.from, R.to)]);
+    R.data = { vs, contacts, fbs, dies };
+  } catch (e) { console.warn(e); toast(t('err')); }
+  R.loading = false; render();
+}
+function rsRows() {
+  const D = S.resum.data;
+  return D.vs.map(v => { const fb = D.fbs[v.id] || {}; return { ...v, tel: (D.contacts[v.uid] || {}).telefon || '', fb: fb.valoracio || '', fbNota: fb.nota || '' }; });
+}
+const fbChip = (v, n) => v ? `<span class="fbchip ${v}">${esc(t('fb_' + v))}${n ? ' ' + n : ''}</span>` : '';
+function rsTableBody() {
+  const R = S.resum, q = R.filter.trim().toLowerCase();
+  const key = { data: r => r.data + pad(r.hora) + r.n, nom: r => r.nom.toLowerCase(), tel: r => r.tel, persones: r => pad(r.persones), relacio: r => r.relacio || '', fb: r => r.fb }[R.sort.k];
+  const rows = rsRows().filter(r => !q || [r.nom, r.tel, r.comentari, r.fbNota].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => key(a).localeCompare(key(b)) * R.sort.dir);
+  if (!rows.length) return `<tr><td colspan="8" class="muted">${esc(t('rsNone'))}</td></tr>`;
+  return rows.map(r => `<tr><td class="nw">${parseYmd(r.data).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' })} <span class="muted cap">${esc(weekday(r.data).slice(0, 3))}</span></td><td class="nw">${slotLabel(r.hora)}</td>
+    <td>${esc(r.nom)}</td><td class="nw">${esc(r.tel)}</td><td>${r.persones}</td><td>${esc(relLabel(r.relacio))}</td><td>${fbChip(r.fb)}</td><td>${esc([r.comentari, r.fbNota].filter(Boolean).join(' · '))}</td></tr>`).join('');
+}
+function rsHead(k, label) {
+  const R = S.resum, on = R.sort.k === k;
+  return `<th aria-sort="${on ? (R.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-act="rsSort" data-k="${k}">${esc(label)}${on ? ic(R.sort.dir > 0 ? 'sortUp' : 'sortDown') : ''}</button></th>`;
+}
+function viewResum() {
+  const R = S.resum;
+  let html = `<div class="panel"><form data-form="rsRange" class="row" style="align-items:flex-end;flex-wrap:wrap">
+    <div style="min-width:140px"><label for="rf">${esc(t('from'))}</label><input id="rf" name="from" type="date" value="${R.from}"></div>
+    <div style="min-width:140px"><label for="rt">${esc(t('to'))}</label><input id="rt" name="to" type="date" value="${R.to}"></div>
+    <div style="flex:0 0 auto;display:flex;gap:8px"><button class="btn" type="submit">${ic('refresh')}${esc(t('rsUpdate'))}</button><button class="btn teal" type="button" data-act="rsExport">${ic('down')}Excel</button></div></form></div>`;
+  if (R.loading || !R.data) return html + `<div class="spin">${esc(t('rsLoading'))}</div>`;
+  const D = R.data, rows = rsRows();
+  const people = rows.reduce((n, r) => n + (r.persones || 1), 0);
+  const uniq = new Set(rows.map(r => r.uid)).size;
+  const end = R.to < today() ? R.to : today();
+  let open = 0, covered = 0; const byDay = new Set(rows.map(r => r.data));
+  for (let d = parseYmd(R.from); ymd(d) <= end; d = addDays(d, 1)) { const k = ymd(d); if ((D.dies[k] || {}).bloquejat) continue; open++; if (byDay.has(k)) covered++; }
+  const pct = open ? Math.round(covered / open * 100) : 0;
+  const monday = d => ymd(addDays(d, -((d.getDay() + 6) % 7)));
+  const weeks = {}; for (let d = parseYmd(R.from); ymd(d) <= R.to; d = addDays(d, 7)) weeks[monday(d)] = 0;
+  weeks[monday(parseYmd(R.to))] = weeks[monday(parseYmd(R.to))] || 0;
+  rows.forEach(r => { const w = monday(parseYmd(r.data)); weeks[w] = (weeks[w] || 0) + 1; });
+  const wk = Object.keys(weeks).sort(), max = Math.max(1, ...Object.values(weeks)), thisW = monday(new Date());
+  html += `<div class="panel"><div class="stats">
+      <div class="stat"><b>${rows.length}</b><span>${esc(t('rsVisits'))}</span></div><div class="stat"><b>${people}</b><span>${esc(t('rsPeople'))}</span></div>
+      <div class="stat"><b>${uniq}</b><span>${esc(t('rsUnique'))}</span></div><div class="stat"><b>${pct}%</b><span>${esc(t('rsCover'))}</span></div></div>
+    <h3 class="sec-h" style="margin:18px 0 0;font-size:1rem">${esc(t('rsWeekly'))}</h3>
+    <div class="bars">${wk.map(w => `<div class="bar${w === thisW ? ' now' : ''}"><b>${weeks[w]}</b><i style="height:${Math.max(3, Math.round(weeks[w] / max * 100))}%"></i><span>${parseYmd(w).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' })}</span></div>`).join('')}</div></div>`;
+  const days = Array.from({ length: 7 }, (_, i) => ymd(addDays(parseYmd(R.week), i)));
+  const hrs = [...new Set([...(S.config.hores || []), ...rows.filter(r => days.includes(r.data)).map(r => r.hora)])].sort((a, b) => a - b);
+  html += `<div class="panel"><div class="weeknav"><button class="nav" data-act="rsWeek" data-dir="-1" aria-label="${esc(t('prevW'))}">${ic('left')}</button>
+    <b>${esc(t('weekOf', { d: parseYmd(R.week).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) }))}</b>
+    <button class="nav" data-act="rsWeek" data-dir="1" aria-label="${esc(t('nextW'))}">${ic('right')}</button></div>
+    <div class="tbl-wrap"><table class="tbl gw"><thead><tr><th></th>${days.map(d => `<th><span class="cap">${esc(parseYmd(d).toLocaleDateString(locale(), { weekday: 'short', day: 'numeric' }))}</span></th>`).join('')}</tr></thead><tbody>
+    ${hrs.map(h => `<tr><th>${pad(h)}h</th>${days.map(d => (D.dies[d] || {}).bloquejat ? `<td class="x" aria-label="${esc(t('lgClosed'))}"></td>` : `<td>${rows.filter(r => r.data === d && r.hora === h).map(r => `<span class="tag n${(r.n || 0) % 3}">${esc(r.nom)}</span>`).join('')}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div></div>`;
+  html += `<div class="panel"><h3 class="sec-h" style="margin:0 0 10px;font-size:1.05rem">${ic('cal')}${esc(t('rsTable'))}</h3>
+    <input type="text" id="rsFilter" placeholder="${esc(t('rsFilter'))}" value="${esc(R.filter)}" aria-label="${esc(t('rsFilter'))}">
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>${rsHead('data', t('xlsDate'))}<th>${esc(t('xlsSlot'))}</th>${rsHead('nom', t('xlsName'))}${rsHead('tel', t('xlsPhone'))}${rsHead('persones', t('rsPersShort'))}${rsHead('relacio', t('xlsRel'))}${rsHead('fb', t('xlsFb'))}<th>${esc(t('xlsComment'))}</th></tr></thead>
+    <tbody id="rsBody">${rsTableBody()}</tbody></table></div></div>`;
+  const vmap = {};
+  rows.forEach(r => { const m = vmap[r.uid] || (vmap[r.uid] = { nom: (D.contacts[r.uid] || {}).nom || r.nom, tel: r.tel, n: 0, p: 0, last: '', fb: { molt_be: 0, be: 0, cansat: 0 } }); m.n++; m.p += r.persones || 1; if (r.data > m.last) m.last = r.data; if (r.fb) m.fb[r.fb]++; });
+  const vl = Object.values(vmap).sort((a, b) => b.n - a.n || a.nom.localeCompare(b.nom));
+  html += `<div class="panel"><h3 class="sec-h" style="margin:0 0 10px;font-size:1.05rem">${ic('users')}${esc(t('rsVisitors'))}</h3>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${esc(t('xlsName'))}</th><th>${esc(t('xlsPhone'))}</th><th>${esc(t('rsTimes'))}</th><th>${esc(t('rsPeople'))}</th><th>${esc(t('rsLast'))}</th><th>${esc(t('xlsFb'))}</th></tr></thead><tbody>
+    ${vl.length ? vl.map(m => `<tr><td>${esc(m.nom)}</td><td class="nw">${esc(m.tel)}</td><td>${m.n}</td><td>${m.p}</td><td class="nw">${m.last ? parseYmd(m.last).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' }) : ''}</td><td>${['molt_be', 'be', 'cansat'].filter(k => m.fb[k]).map(k => fbChip(k, m.fb[k])).join(' ')}</td></tr>`).join('') : `<tr><td colspan="6" class="muted">${esc(t('rsNone'))}</td></tr>`}
+    </tbody></table></div></div>`;
+  return html;
+}
+document.addEventListener('input', e => {
+  if (e.target.id === 'rsFilter' && S.resum) { S.resum.filter = e.target.value; const b = document.getElementById('rsBody'); if (b) b.innerHTML = rsTableBody(); }
+});
+
+// ---------- Suggeriments (només a l'esborrany) ----------
+function suggWhere() {
+  if (S.view !== 'main') return S.view;
+  if (S.adminMode) return S.admTab === 'sum' ? 'admin · resum' : 'admin · calendari';
+  return 'calendari · ' + S.selDay;
+}
+async function sendSuggestion(data) {
+  const B = 'https://www.gstatic.com/firebasejs/10.12.2';
+  const [{ initializeApp, getApps }, A, F] = await Promise.all([import(`${B}/firebase-app.js`), import(`${B}/firebase-auth.js`), import(`${B}/firebase-firestore.js`)]);
+  const app = getApps()[0] || initializeApp(self.FB_CONFIG);
+  const auth = A.getAuth(app);
+  if (!auth.currentUser) await A.signInAnonymously(auth);
+  await F.addDoc(F.collection(F.getFirestore(app), 'suggeriments'), { ...data, creat: F.serverTimestamp() });
+}
+function suggDlg() {
+  const where = suggWhere();
+  openDlg(`<h3>${esc(t('suggTitle'))}</h3><p class="fine">${esc(t('suggWhere', { p: where }))}</p>
+    <form data-dlg="sugg" novalidate><label for="sgt">${esc(t('suggText'))}</label><textarea id="sgt" name="text" maxlength="3000" placeholder="${esc(t('suggTextPh'))}" style="min-height:120px"></textarea>
+    <label for="sgn">${esc(t('suggName'))}</label><input id="sgn" name="nom" type="text" maxlength="60" value="${esc(localStorage.getItem('visites-sugg-nom') || '')}">
+    <div class="err" id="sgErr" role="alert"></div>
+    <div class="dlg-actions"><button type="button" class="btn ghost" data-close>${esc(t('cancel'))}</button><button class="btn" type="submit">${esc(t('suggSend'))}</button></div></form>`);
+  const f = $dlg.querySelector('form'); $dlg.querySelector('[data-close]').onclick = closeDlg;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const text = f.text.value.trim(), nom = f.nom.value.trim();
+    if (!text) { document.getElementById('sgErr').textContent = t('suggErr'); f.text.focus(); return; }
+    const b = f.querySelector('[type=submit]'); b.disabled = true;
+    try { await sendSuggestion({ text, nom, pantalla: where, idioma: lang }); localStorage.setItem('visites-sugg-nom', nom); closeDlg(); toast(t('suggThanks')); }
+    catch (er) { console.warn(er); document.getElementById('sgErr').textContent = t('err'); b.disabled = false; }
+  };
+}
+
+let inviteUrl = '';
+async function afterAdminRender() {
+  if (inviteUrl) return;
+  try {
+    await S.db.ensureConfig();
+    let codi = await S.db.getSecret();
+    if (!codi) { codi = newCode(); await S.db.setSecret(codi); }
+    inviteUrl = location.origin + location.pathname + '?c=' + encodeURIComponent(codi);
+    const el = document.getElementById('inviteUrl'); if (el) el.value = inviteUrl;
+  } catch (e) { console.warn(e); }
+}
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+
+// ============================================================
+//  Diàlegs
+// ============================================================
+function openDlg(html) { $dlg.innerHTML = html; if (!$dlg.open) $dlg.showModal(); }
+function closeDlg() { $dlg.close(); $dlg.innerHTML = ''; }
+$dlg.addEventListener('click', e => { if (e.target === $dlg) closeDlg(); });
+
+function confirmDlg(msg, yes, danger = true) {
+  return new Promise(res => {
+    openDlg(`<p>${esc(msg)}</p><div class="dlg-actions"><button class="btn ghost" data-r="0">${esc(t('cancel'))}</button><button class="btn ${danger ? 'danger' : ''}" data-r="1">${esc(yes)}</button></div>`);
+    $dlg.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { closeDlg(); res(b.dataset.r === '1'); });
+  });
+}
+
+function bookDlg(d, h) {
+  const opts = n => Array.from({ length: n }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join('');
+  openDlg(`<h3 class="cap">${esc(dayLabel(d))}</h3><p class="muted">${slotLabel(h)}</p>
+    <form data-dlg="book" novalidate>
+      <div class="row"><div><label for="bp">${esc(t('people'))}</label><select id="bp" name="persones">${opts(6)}</select></div>
+      <div><label for="br">${esc(t('relation'))}</label><select id="br" name="relacio">
+        ${['familia','amic','altres'].map(r => `<option value="${r}">${esc(t('rel_' + r))}</option>`).join('')}</select></div></div>
+      <label for="bc">${esc(t('comment'))}</label><textarea id="bc" name="comentari" maxlength="300" placeholder="${esc(t('commentPh'))}"></textarea>
+      <div class="err" id="bookErr"></div>
+      <div class="dlg-actions"><button type="button" class="btn ghost" data-close>${esc(t('cancel'))}</button><button class="btn" type="submit">${esc(t('confirm'))}</button></div>
+    </form>`);
+  const f = $dlg.querySelector('form');
+  $dlg.querySelector('[data-close]').onclick = closeDlg;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true;
+    const nom = (S.contacte && S.contacte.nom) || '—';
+    try {
+      await S.db.reservar({ data: d, hora: h, nom, persones: +f.persones.value, relacio: f.relacio.value, comentari: f.comentari.value.trim() }, S.config.capacitat || 1);
+      S.justBooked = { d, h, at: Date.now() }; closeDlg(); toast(t('booked')); render(); setTimeout(render, 1700);
+    } catch (er) {
+      console.warn(er);
+      document.getElementById('bookErr').textContent = er.code === 'full' ? t('slotTaken') : t('err');
+      btn.disabled = false;
+    }
+  };
+}
+
+function editDayDlg(d) {
+  const dia = S.dies[d] || {};
+  const base = S.config.hores || [];
+  const rows = Array.from({ length: 14 }, (_, i) => i + 8).map(h => {
+    const st = (dia.horesTancades || []).includes(h) ? 'closed' : (dia.horesObertes || []).includes(h) ? 'open' : 'normal';
+    const normalTxt = t('hNormal') + (base.includes(h) ? ' ✓' : ' ✗');
+    return `<label>${pad(h)}h <select name="h${h}"><option value="normal" ${st==='normal'?'selected':''}>${esc(normalTxt)}</option>
+      <option value="open" ${st==='open'?'selected':''}>${esc(t('hOpen'))}</option><option value="closed" ${st==='closed'?'selected':''}>${esc(t('hClosed'))}</option></select></label>`;
+  }).join('');
+  openDlg(`<h3 class="cap">${esc(dayLabel(d))}</h3><form data-dlg="day">
+    <label for="dn">${esc(t('dayNote'))}</label><textarea id="dn" name="nota" maxlength="300" placeholder="${esc(t('dayNotePh'))}">${esc(dia.nota || '')}</textarea>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="bloquejat" ${dia.bloquejat ? 'checked' : ''}> ${esc(t('closeDay'))}</label>
+    <label>${esc(t('hoursOfDay'))}</label><div class="hours">${rows}</div>
+    <div class="dlg-actions"><button type="button" class="btn ghost" data-close>${esc(t('cancel'))}</button><button class="btn" type="submit">${esc(t('save'))}</button></div></form>`);
+  const f = $dlg.querySelector('form');
+  $dlg.querySelector('[data-close]').onclick = closeDlg;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const obertes = [], tancades = [];
+    for (let h = 8; h < 22; h++) { const v = f['h' + h].value; if (v === 'open') obertes.push(h); if (v === 'closed') tancades.push(h); }
+    try { await S.db.saveDia(d, { nota: f.nota.value.trim(), bloquejat: f.bloquejat.checked, horesObertes: obertes, horesTancades: tancades }); closeDlg(); toast(t('saved')); }
+    catch (er) { console.warn(er); toast(t('err')); }
+  };
+}
+
+// ============================================================
+//  Accions
+// ============================================================
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  try {
+    if (act === 'lang') { lang = lang === 'ca' ? 'es' : 'ca'; localStorage.setItem('lang', lang); document.documentElement.lang = lang; render(); }
+    else if (act === 'book') bookDlg(el.dataset.d, +el.dataset.h);
+    else if (act === 'cancel') { if (await confirmDlg(t('cancelQ'), t('yesCancel'))) { await S.db.cancelar(el.dataset.id); toast(t('cancelled')); } }
+    else if (act === 'notif') await enableNotifications();
+    else if (act === 'admin') {
+      if (S.adminMode) { S.adminMode = false; render(); }
+      else if (S.me.isAdmin) { S.adminMode = true; if (S.view !== 'main') startData(); render(); }
+      else { S.prevView = S.view; S.view = 'adminLogin'; render(); }
+    }
+    else if (act === 'backFromLogin') { S.view = S.prevView || 'main'; render(); }
+    else if (act === 'google') {
+      try {
+        S.me = await S.db.adminLogin();
+        if (!S.me.isAdmin) { $app.innerHTML = viewAdminLogin(t('notAdmin')); return; }
+        S.adminMode = true; startData(); render();
+      } catch (er) { console.warn(er); $app.innerHTML = viewAdminLogin(t('err') + ' (' + (er.code || '') + ')'); }
+    }
+    else if (act === 'adminDel') { if (await confirmDlg(t('deleteQ', { nom: el.dataset.nom }), t('yesCancel'))) { await S.db.cancelar(el.dataset.id); toast(t('deleted')); } }
+    else if (act === 'editDay') editDayDlg(el.dataset.d);
+    else if (act === 'selDay') { S.selDay = el.dataset.d; render(); }
+    else if (act === 'sugg') suggDlg();
+    else if (act === 'resetDemo') { localStorage.removeItem('visites-demo-db'); localStorage.removeItem('visites-demo-admin'); localStorage.removeItem('visites-fb-hide'); location.reload(); }
+    else if (act === 'tab') { S.admTab = el.dataset.t; if (S.admTab === 'sum' && !S.resum) { S.resum = rsDefaults(); loadResum(); } render(); }
+    else if (act === 'rsSort') { const k = el.dataset.k; S.resum.sort = { k, dir: S.resum.sort.k === k ? -S.resum.sort.dir : 1 }; render(); }
+    else if (act === 'rsWeek') { S.resum.week = ymd(addDays(parseYmd(S.resum.week), 7 * +el.dataset.dir)); render(); }
+    else if (act === 'rsExport') await exportExcel(S.resum.from, S.resum.to);
+    else if (act === 'fb') feedbackDlg(el.dataset.id, el.dataset.v);
+    else if (act === 'fbHide') { const h = JSON.parse(localStorage.getItem('visites-fb-hide') || '[]'); h.push(el.dataset.id); localStorage.setItem('visites-fb-hide', JSON.stringify(h)); render(); }
+    else if (act === 'prevMonth' || act === 'nextMonth') {
+      S.month = new Date(S.month.getFullYear(), S.month.getMonth() + (act === 'nextMonth' ? 1 : -1), 1);
+      const ms = ymd(S.month), me = ymd(new Date(S.month.getFullYear(), S.month.getMonth() + 1, 0));
+      if (!(S.selDay >= ms && S.selDay <= me)) {
+        const { from } = range();
+        S.selDay = (S.adminMode || ms >= from) ? ms : from;
+      }
+      subscribeRange(); render();
+    }
+    else if (act === 'copyInvite') { await navigator.clipboard.writeText(inviteUrl); toast(t('copied')); }
+    else if (act === 'waInvite') { const msg = (S.config.titol || '') + '\n' + inviteUrl; window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+    else if (act === 'newCode') { if (await confirmDlg(t('newCodeQ'), t('newCode'), false)) { const c = newCode(); await S.db.setSecret(c); inviteUrl = ''; await afterAdminRender(); } }
+  } catch (er) { console.warn(er); toast(t('err')); }
+});
+
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form;
+  const btn = f.querySelector('[type=submit]');
+  try {
+    if (kind === 'join') {
+      const nom = f.nom.value.trim(), tel = f.tel.value.trim();
+      const errEl = document.getElementById('joinErr');
+      if (!nom) { errEl.textContent = t('errName'); f.nom.focus(); return; }
+      if (tel.replace(/\D/g, '').length < 9) { errEl.textContent = t('errPhone'); f.tel.focus(); return; }
+      btn.disabled = true;
+      try { await S.db.join(localStorage.getItem('visites-codi') || '', nom, tel); }
+      catch (er) { console.warn(er); errEl.textContent = er.code === 'bad-code' ? t('errCode') : t('err'); btn.disabled = false; return; }
+      S.membre = { ok: true }; S.contacte = { nom, telefon: tel }; startData(); render();
+    }
+    else if (kind === 'look') {
+      btn.disabled = true;
+      const p = { titol: f.titol.value.trim() || 'Visites', missatge: f.missatge.value.trim() };
+      const file = document.getElementById('photoIn').files[0];
+      if (file) p.foto = await resizeImage(file, 640, 0.82);
+      document.activeElement && document.activeElement.blur();
+      await S.db.saveConfig(p); toast(t('saved'));
+    }
+    else if (kind === 'sched') {
+      btn.disabled = true;
+      const hores = [...f.querySelectorAll('input[name=h]:checked')].map(i => +i.value);
+      const cap = Math.min(10, Math.max(1, parseInt(f.cap.value) || 1));
+      const dies = Math.min(120, Math.max(1, parseInt(f.dies.value) || 14));
+      document.activeElement && document.activeElement.blur();
+      await S.db.saveConfig({ hores, capacitat: cap, diesVista: dies }); toast(t('saved'));
+    }
+    else if (kind === 'export') await exportExcel(f.from.value, f.to.value);
+    else if (kind === 'rsRange') { if (!f.from.value || !f.to.value || f.from.value > f.to.value) { toast(t('err')); return; } S.resum.from = f.from.value; S.resum.to = f.to.value; const fd = parseYmd(f.from.value); S.resum.week = ymd(addDays(fd, -((fd.getDay() + 6) % 7))); if (document.activeElement) document.activeElement.blur(); await loadResum(); }
+  } catch (er) { console.warn(er); toast(t('err')); }
+  finally { if (btn && document.contains(btn)) btn.disabled = false; }
+});
+
+function resizeImage(file, max, q) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+
+// ---------- Avisos ----------
+async function enableNotifications() {
+  if (isIOS && !isStandalone) { openDlg(`<p>${esc(t('iosInstall'))}</p><div class="dlg-actions"><button class="btn" data-close>OK</button></div>`); $dlg.querySelector('[data-close]').onclick = closeDlg; return; }
+  if (!('Notification' in self) || !(await S.db.messagingSupported())) { toast(t('notifUnsupported')); return; }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { render(); return; }
+  const reg = S.swReg || await navigator.serviceWorker.ready;
+  const tok = await S.db.enableMessaging(reg);
+  if (tok) { localStorage.setItem('visites-notif', '1'); toast(t('notifActive')); }
+  render();
+}
+
+// ---------- Excel ----------
+async function exportExcel(from, to) {
+  if (!from || !to || from > to) { toast(t('err')); return; }
+  if (!self.XLSX) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const vs = (await S.db.listVisites(from, to)).sort((a, b) => (a.data + pad(a.hora) + a.n).localeCompare(b.data + pad(b.hora) + b.n));
+  if (!vs.length) { toast(t('exportEmpty')); return; }
+  const contacts = await S.db.getContactes([...new Set(vs.map(v => v.uid))]);
+  const fbs = await S.db.listFeedback(from, to).catch(() => ({}));
+  const rows = vs.map(v => ({
+    [t('xlsDate')]: parseYmd(v.data).toLocaleDateString(locale()), [t('xlsDay')]: weekday(v.data), [t('xlsSlot')]: slotLabel(v.hora),
+    [t('xlsName')]: v.nom, [t('xlsPhone')]: (contacts[v.uid] || {}).telefon || '', [t('xlsPeople')]: v.persones,
+    [t('xlsRel')]: relLabel(v.relacio), [t('xlsComment')]: v.comentari || '',
+    [t('xlsFb')]: (fbs[v.id] && fbs[v.id].valoracio) ? t('fb_' + fbs[v.id].valoracio) : '', [t('xlsFbNote')]: (fbs[v.id] && fbs[v.id].nota) || ''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [{ wch: 12 }, { wch: 11 }, { wch: 14 }, { wch: 24 }, { wch: 15 }, { wch: 9 }, { wch: 10 }, { wch: 40 }, { wch: 16 }, { wch: 40 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Visites');
+  const name = `visites_${from}_${to}.xlsx`;
+  const data = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  const file = new File([data], name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  S.lastExport = { name, rows: rows.length };
+  if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.view === 'main') { subscribeRange(); render(); } });
+
+document.documentElement.lang = lang;
+window.__S = S;
+boot();
+</script>
+</body>
+</html>
